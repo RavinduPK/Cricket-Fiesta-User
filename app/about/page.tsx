@@ -28,7 +28,19 @@ const fiestaMoments = [
   },
 ];
 
+const teams2026 = [
+  { name: 'Kelani Blasters', src: '/teams-2026/kelani-blasters.jpg' },
+  { name: 'Power Hitters', src: '/teams-2026/power-hitters.jpg' },
+  { name: 'Royal Spartans', src: '/teams-2026/royal-spartans.jpg' },
+  { name: "Lion's Strikers", src: '/teams-2026/lions-strikers.jpg' },
+  { name: 'Falcons', src: '/teams-2026/falcons.jpg' },
+  { name: 'Scorpions', src: '/teams-2026/scorpions.jpg' },
+  { name: 'ඉයොව්', src: '/teams-2026/iyov.jpg' },
+  { name: 'Cyber Knights', src: '/teams-2026/cyber-knights.jpg' },
+];
+
 export default function AboutPage() {
+  const [selectedTeamIdx, setSelectedTeamIdx] = useState<number | null>(null);
   const momentsScrollRef = useRef<HTMLDivElement>(null);
   const [blurEdges, setBlurEdges] = useState({ left: false, right: false });
 
@@ -121,6 +133,80 @@ export default function AboutPage() {
             to the people who made it memorable.
           </p>
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-blue-600">
+            Fiesta &apos;26 Teams
+          </p>
+          <h2 className="mt-2 text-2xl font-black text-blue-950 sm:text-3xl">
+            Teams of 2026
+          </h2>
+        </div>
+
+        <div className="relative overflow-hidden py-6">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f8fafc] to-transparent sm:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f8fafc] to-transparent sm:w-16" />
+
+          <div
+            className={`teams-marquee-track flex w-max gap-4 ${
+              selectedTeamIdx !== null ? 'teams-marquee-paused' : ''
+            }`}
+          >
+            {[...teams2026, ...teams2026].map((team, idx) => {
+              const isSelected = selectedTeamIdx === idx;
+              return (
+                <button
+                  type="button"
+                  key={`${team.name}-${idx}`}
+                  onClick={() => setSelectedTeamIdx(isSelected ? null : idx)}
+                  aria-pressed={isSelected}
+                  className={`group relative flex w-36 flex-shrink-0 cursor-pointer flex-col items-center gap-2.5 overflow-hidden rounded-2xl border bg-white p-3 transition-all duration-300 hover:z-20 hover:scale-125 hover:border-blue-400 hover:shadow-[0_0_25px_rgba(59,130,246,0.45)] sm:w-44 ${
+                    isSelected
+                      ? 'z-30 scale-125 border-cyan-400 ring-4 ring-cyan-300/60 shadow-[0_0_35px_rgba(34,211,238,0.75)]'
+                      : 'border-blue-100 shadow-sm'
+                  }`}
+                >
+                  <div
+                    className={`pointer-events-none absolute inset-0 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 ${
+                      isSelected
+                        ? 'translate-x-[150%]'
+                        : '-translate-x-full group-hover:translate-x-[150%]'
+                    }`}
+                  />
+                  <div className="relative h-28 w-28 overflow-hidden rounded-xl bg-slate-950 sm:h-32 sm:w-32">
+                    <Image
+                      src={team.src}
+                      alt={team.name}
+                      fill
+                      className="object-cover"
+                      sizes="128px"
+                    />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <style jsx>{`
+          .teams-marquee-track {
+            animation: teamsMarquee 28s linear infinite;
+          }
+          .teams-marquee-track:hover,
+          .teams-marquee-paused {
+            animation-play-state: paused;
+          }
+          @keyframes teamsMarquee {
+            0% {
+              transform: translateX(0);
+            }
+            100% {
+              transform: translateX(-50%);
+            }
+          }
+        `}</style>
       </section>
 
       <section id="fiesta-moments" className="space-y-4 scroll-mt-24">
