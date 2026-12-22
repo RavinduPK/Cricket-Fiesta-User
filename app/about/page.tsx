@@ -146,8 +146,8 @@ export default function AboutPage() {
         </div>
 
         <div className="relative overflow-hidden py-6">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f8fafc] to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f8fafc] to-transparent sm:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 bg-gradient-to-r from-[#f8fafc]/70 to-transparent sm:w-6" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 bg-gradient-to-l from-[#f8fafc]/70 to-transparent sm:w-6" />
 
           <div
             className={`teams-marquee-track flex w-max gap-4 ${
@@ -162,19 +162,12 @@ export default function AboutPage() {
                   key={`${team.name}-${idx}`}
                   onClick={() => setSelectedTeamIdx(isSelected ? null : idx)}
                   aria-pressed={isSelected}
-                  className={`group relative flex w-36 flex-shrink-0 cursor-pointer flex-col items-center gap-2.5 overflow-hidden rounded-2xl border bg-white p-3 transition-all duration-300 hover:z-20 hover:scale-125 hover:border-blue-400 hover:shadow-[0_0_25px_rgba(59,130,246,0.45)] sm:w-44 ${
+                  className={`group relative flex w-36 flex-shrink-0 cursor-pointer flex-col items-center gap-2.5 overflow-hidden rounded-2xl border bg-white p-3 transition-all duration-300 sm:w-44 ${
                     isSelected
                       ? 'z-30 scale-125 border-cyan-400 ring-4 ring-cyan-300/60 shadow-[0_0_35px_rgba(34,211,238,0.75)]'
-                      : 'border-blue-100 shadow-sm'
+                      : 'border-blue-100 shadow-sm hover:z-20 hover:border-blue-300'
                   }`}
                 >
-                  <div
-                    className={`pointer-events-none absolute inset-0 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 ${
-                      isSelected
-                        ? 'translate-x-[150%]'
-                        : '-translate-x-full group-hover:translate-x-[150%]'
-                    }`}
-                  />
                   <div className="relative h-28 w-28 overflow-hidden rounded-xl bg-slate-950 sm:h-32 sm:w-32">
                     <Image
                       src={team.src}
@@ -183,6 +176,9 @@ export default function AboutPage() {
                       className="object-cover"
                       sizes="128px"
                     />
+                    {isSelected && (
+                      <div className="logo-shine-sweep pointer-events-none absolute inset-0 z-10 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+                    )}
                   </div>
                 </button>
               );
@@ -204,6 +200,18 @@ export default function AboutPage() {
             }
             100% {
               transform: translateX(-50%);
+            }
+          }
+          .logo-shine-sweep {
+            animation: logoShine 1.4s ease-in-out infinite;
+          }
+          @keyframes logoShine {
+            0% {
+              transform: translateX(-150%) skewX(-20deg);
+            }
+            60%,
+            100% {
+              transform: translateX(180%) skewX(-20deg);
             }
           }
         `}</style>
