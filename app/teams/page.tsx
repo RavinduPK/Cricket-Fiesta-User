@@ -10,6 +10,7 @@ import TeamLogo from '@/components/TeamLogo';
 export default function UserTeamsPage() {
   const [teams, setTeams] = useState<Team[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedTeamIdx, setSelectedTeamIdx] = useState<number | null>(null);
 
   useEffect(() => {
     async function loadTeams() {
@@ -40,7 +41,52 @@ export default function UserTeamsPage() {
           No teams registered yet.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <>
+          <div className="relative overflow-hidden py-6">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 bg-gradient-to-r from-[#f8fafc]/70 to-transparent sm:w-6" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 bg-gradient-to-l from-[#f8fafc]/70 to-transparent sm:w-6" />
+
+            <div
+              className={`flex gap-4 ${
+                teams.length > 1
+                  ? `teams-marquee-track w-max ${
+                      selectedTeamIdx !== null ? 'teams-marquee-paused' : ''
+                    }`
+                  : 'justify-center'
+              }`}
+            >
+              {(teams.length > 1 ? [...teams, ...teams] : teams).map((team, idx) => {
+                const isSelected = selectedTeamIdx === idx;
+                return (
+                  <button
+                    type="button"
+                    key={`${team.id}-${idx}`}
+                    onClick={() => setSelectedTeamIdx(isSelected ? null : idx)}
+                    aria-pressed={isSelected}
+                    className={`group relative flex w-36 flex-shrink-0 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border bg-white p-3 transition-all duration-300 sm:w-44 ${
+                      isSelected
+                        ? 'z-30 scale-125 border-cyan-400 ring-4 ring-cyan-300/60 shadow-[0_0_35px_rgba(34,211,238,0.75)]'
+                        : 'border-blue-100 shadow-sm hover:z-20 hover:border-blue-300'
+                    }`}
+                  >
+                    <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-xl bg-slate-950 sm:h-32 sm:w-32">
+                      <TeamLogo
+                        name={team.name}
+                        shortName={team.short_name}
+                        logoUrl={team.logo_url}
+                        size={112}
+                      />
+                      {isSelected && (
+                        <div className="logo-shine-sweep pointer-events-none absolute inset-0 z-10 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {teams.map((team) => (
             <Link
               key={team.id}
@@ -76,7 +122,38 @@ export default function UserTeamsPage() {
               <ChevronRight className="w-5 h-5 text-blue-300 group-hover:text-blue-600 group-hover:translate-x-1 transition" />
             </Link>
           ))}
-        </div>
+          </div>
+
+          <style jsx>{`
+            .teams-marquee-track {
+              animation: teamsMarquee 28s linear infinite;
+            }
+            .teams-marquee-track:hover,
+            .teams-marquee-paused {
+              animation-play-state: paused;
+            }
+            @keyframes teamsMarquee {
+              0% {
+                transform: translateX(0);
+              }
+              100% {
+                transform: translateX(-50%);
+              }
+            }
+            .logo-shine-sweep {
+              animation: logoShine 1.4s ease-in-out infinite;
+            }
+            @keyframes logoShine {
+              0% {
+                transform: translateX(-150%) skewX(-20deg);
+              }
+              60%,
+              100% {
+                transform: translateX(180%) skewX(-20deg);
+              }
+            }
+          `}</style>
+        </>
       )}
     </div>
   );

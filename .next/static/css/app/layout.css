@@ -1266,6 +1266,9 @@ video {
 .border-cyan-200\/30 {
   border-color: rgb(165 243 252 / 0.3);
 }
+.border-cyan-300\/40 {
+  border-color: rgb(103 232 249 / 0.4);
+}
 .border-cyan-400 {
   --tw-border-opacity: 1;
   border-color: rgb(34 211 238 / var(--tw-border-opacity, 1));
@@ -1396,6 +1399,9 @@ video {
 }
 .bg-blue-900\/35 {
   background-color: rgb(30 58 138 / 0.35);
+}
+.bg-blue-900\/45 {
+  background-color: rgb(30 58 138 / 0.45);
 }
 .bg-cyan-300 {
   --tw-bg-opacity: 1;
@@ -2150,6 +2156,10 @@ video {
   --tw-shadow-color: rgb(103 232 249 / 0.1);
   --tw-shadow: var(--tw-shadow-colored);
 }
+.shadow-cyan-300\/20 {
+  --tw-shadow-color: rgb(103 232 249 / 0.2);
+  --tw-shadow: var(--tw-shadow-colored);
+}
 .shadow-emerald-500\/30 {
   --tw-shadow-color: rgb(16 185 129 / 0.3);
   --tw-shadow: var(--tw-shadow-colored);
@@ -2249,6 +2259,10 @@ video {
 }
 .drop-shadow {
   --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_12px_rgba\(34\2c 211\2c 238\2c 0\.85\)\] {
+  --tw-drop-shadow: drop-shadow(0 0 12px rgba(34,211,238,0.85));
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 .drop-shadow-sm {

@@ -261,12 +261,18 @@ export default function UserHomePage() {
   const registrationMatchDayTime = registrationMatchDay ? Date.parse(registrationMatchDay) : NaN;
   const hasFutureRegistrationMatchDay =
     Number.isFinite(registrationMatchDayTime) && registrationMatchDayTime > dashboardNow;
+  const isRegistrationMatchDayReached =
+    Number.isFinite(registrationMatchDayTime) && registrationMatchDayTime <= dashboardNow;
   const heroCountdownTargetDate = hasFutureRegistrationMatchDay
     ? registrationMatchDay
     : nextScheduledMatch?.match_date || null;
   const nextMatchSeconds = heroCountdownTargetDate
     ? Math.max(0, Math.ceil((Date.parse(heroCountdownTargetDate) - dashboardNow) / 1000))
     : 0;
+  const isReadyToBattle =
+    liveMatches.length === 0 &&
+    (isRegistrationMatchDayReached || (Boolean(heroCountdownTargetDate) && nextMatchSeconds === 0));
+  const hasHeroCountdown = Boolean(heroCountdownTargetDate) || isReadyToBattle;
   const nextMatchCountdown = {
     days: Math.floor(nextMatchSeconds / 86_400),
     hours: Math.floor((nextMatchSeconds % 86_400) / 3_600),
@@ -275,7 +281,7 @@ export default function UserHomePage() {
   };
 
   useEffect(() => {
-    if (!heroCountdownTargetDate) {
+    if (!hasHeroCountdown) {
       setShowHeroCountdown(false);
       return;
     }
@@ -292,7 +298,7 @@ export default function UserHomePage() {
 
     timeout = window.setTimeout(showCountdown, 5000);
     return () => window.clearTimeout(timeout);
-  }, [heroCountdownTargetDate]);
+  }, [hasHeroCountdown]);
 
   return (
     <div className="space-y-10">
@@ -389,34 +395,44 @@ export default function UserHomePage() {
               ))}
             </div>
 
-            {heroCountdownTargetDate && (
+            {hasHeroCountdown && (
               <div
-                aria-label="Next match countdown"
+                aria-label={isReadyToBattle ? 'Ready to Battle' : 'Next match countdown'}
                 aria-hidden={!showHeroCountdown}
-                className={`absolute inset-0 grid grid-cols-4 gap-1.5 transition-all duration-700 ease-in-out sm:gap-2 ${
+                className={`absolute inset-0 transition-all duration-700 ease-in-out ${
                   showHeroCountdown
                     ? 'scale-100 opacity-100 blur-0'
                     : 'pointer-events-none scale-105 opacity-0 blur-sm'
                 }`}
               >
-                {[
-                  { label: 'Days', value: nextMatchCountdown.days },
-                  { label: 'Hours', value: nextMatchCountdown.hours },
-                  { label: 'Minutes', value: nextMatchCountdown.minutes },
-                  { label: 'Seconds', value: nextMatchCountdown.seconds },
-                ].map(({ label, value }) => (
-                  <div
-                    key={label}
-                    className="flex flex-col items-center justify-center rounded-2xl border border-cyan-200/30 bg-blue-900/35 px-1 py-2 text-center shadow-inner shadow-cyan-300/10 backdrop-blur-sm sm:px-2"
-                  >
-                    <p className="text-xl font-black tabular-nums text-cyan-100 sm:text-2xl">
-                      {String(value).padStart(2, '0')}
-                    </p>
-                    <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-blue-100/80 sm:text-[10px]">
-                      {label}
+                {isReadyToBattle ? (
+                  <div className="flex h-full items-center justify-center rounded-2xl border border-cyan-300/40 bg-blue-900/45 px-4 py-3 text-center shadow-inner shadow-cyan-300/20 backdrop-blur-sm">
+                    <p className="animate-pulse text-xl font-black uppercase tracking-[0.22em] text-cyan-200 drop-shadow-[0_0_12px_rgba(34,211,238,0.85)] sm:text-2xl">
+                      READY TO BATTLE
                     </p>
                   </div>
-                ))}
+                ) : (
+                  <div className="grid h-full grid-cols-4 gap-1.5 sm:gap-2">
+                    {[
+                      { label: 'Days', value: nextMatchCountdown.days },
+                      { label: 'Hours', value: nextMatchCountdown.hours },
+                      { label: 'Minutes', value: nextMatchCountdown.minutes },
+                      { label: 'Seconds', value: nextMatchCountdown.seconds },
+                    ].map(({ label, value }) => (
+                      <div
+                        key={label}
+                        className="flex flex-col items-center justify-center rounded-2xl border border-cyan-200/30 bg-blue-900/35 px-1 py-2 text-center shadow-inner shadow-cyan-300/10 backdrop-blur-sm sm:px-2"
+                      >
+                        <p className="text-xl font-black tabular-nums text-cyan-100 sm:text-2xl">
+                          {String(value).padStart(2, '0')}
+                        </p>
+                        <p className="mt-0.5 text-[9px] font-bold uppercase tracking-wider text-blue-100/80 sm:text-[10px]">
+                          {label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
